@@ -1,0 +1,40 @@
+# Public configuration example for QIP documentation.
+# Copying this file does not make the curated snapshot runnable.
+# Keep real credentials in environment variables, never in a committed file.
+
+ui:
+  default_language: en
+  streamlit_port: 8511
+  expert_mode: false
+
+llm:
+  enabled: false
+  active: local-example
+  models:
+    - name: local-example
+      base_url: http://127.0.0.1:11434/v1
+      model: your-local-model
+      api_key: ${QIP_LLM_API_KEY}
+      temperature: 0.2
+      extra_body: {}
+      timeout: 120
+      max_retries: 2
+
+embedding:
+  enabled: false
+  model_path: ./models/your-embedding-model
+  device: auto
+  batch_size: 64
+  max_length: 128
+
+profiles:
+  dir: .qip_profiles
+
+mcp:
+  host: 127.0.0.1
+  port: 8912
+  path: /mcp
+  api_keys:
+    - ${QIP_MCP_API_KEY}
+  cache_results: 64
+  output_dir: outputs/mcp

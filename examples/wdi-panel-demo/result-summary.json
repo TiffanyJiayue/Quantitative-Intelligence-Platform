@@ -1,0 +1,49 @@
+{
+  "provenance": {
+    "generated_by": "full private QIP development workspace",
+    "dataset": "World Bank WDI 50-economy demonstration dataset",
+    "data_version": "8de6a4693895225c",
+    "note": "This result is not reproducible from the compact 30-row sample-data.csv file."
+  },
+  "model": "panel_twfe",
+  "outcome": "gdp_growth_pct",
+  "regressors": [
+    "internet_users_pct",
+    "school_enrollment_secondary_pct",
+    "inflation_cpi_pct",
+    "population_growth_pct",
+    "gdp_per_capita_usd"
+  ],
+  "entity": "country_code",
+  "time": "year",
+  "covariance": "clustered by entity",
+  "random_state": 42,
+  "sample": {
+    "observations": 1005,
+    "entities": 50,
+    "periods": 26
+  },
+  "fit": {
+    "r2_within_twoway": 0.026353961001345905,
+    "rmse": 2.1485268483303726
+  },
+  "selected_estimates": {
+    "internet_users_pct": {
+      "coefficient": -0.03583478702424454,
+      "standard_error": 0.01216694041642388,
+      "p_value": 0.0033076877471502897,
+      "confidence_interval_95": [-0.059712795766448765, -0.011956778282040312]
+    },
+    "inflation_cpi_pct": {
+      "coefficient": -0.027676787525146962,
+      "standard_error": 0.015434657151107142,
+      "p_value": 0.07327417516146828,
+      "confidence_interval_95": [-0.05796779461264493, 0.002614219562351007]
+    }
+  },
+  "diagnostic_boundary": [
+    "The preserved result recorded heteroskedasticity, within-entity serial correlation, non-normal residual shape, and uncertain stationarity for several regressors.",
+    "Robust covariance protects selected inference against some error dependence; it does not establish causal identification or correct every functional-form risk.",
+    "The estimates are conditional associations within the specified TWFE model."
+  ]
+}
