@@ -1,0 +1,45 @@
+# Operating-system and editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+config.yaml
+*.pem
+*.key
+*credentials*
+
+# QIP local state
+.qip_backups/
+.qip_profiles/
+.qip_versions/
+run/
+tmp/
+outputs/
+models/
+
+# Data that requires separate curation or authorization
+dataset/incoming/
+dataset/personal_projects/
+
+# Generated reports and notebooks
+*.html
+*.ipynb_checkpoints/
